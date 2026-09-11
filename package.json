@@ -1,0 +1,29 @@
+{
+  "name": "scripty",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:client": "esbuild client/main.ts --bundle --format=esm --minify --outfile=public/app.js",
+    "dev": "npm run build:client && wrangler dev",
+    "deploy": "npm run build:client && wrangler deploy",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p client/tsconfig.json",
+    "test": "vitest run",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "db:remote": "wrangler d1 migrations apply DB --remote",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "@auth/core": "^0.41.3",
+    "@auth/d1-adapter": "^1.11.3",
+    "hono": "^4.13.7",
+    "stripe": "^22.6.2"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260910.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.131.0"
+  }
+}

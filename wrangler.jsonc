@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "scripty",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // Static frontend. Unmatched paths fall through to the Worker, which serves
+  // index.html for client-side routes and handles everything under /api.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "app-db",
+      // Replace with the id printed by: wrangler d1 create app-db
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+    }
+  ],
+
+  "triggers": {
+    // Backup quota reset sweep — runs hourly.
+    "crons": ["0 * * * *"]
+  },
+
+  "vars": {
+    "APP_NAME": "Scripty",
+    "APP_URL": "http://localhost:8787",
+    "EMAIL_FROM": "Scripty <login@example.com>",
+    "META_MODEL_BASE_URL": "https://dev.meta.ai",
+    "META_MODEL_NAME": "muse-large",
+    "META_MODEL_JUDGE_NAME": "muse-large"
+  }
+}
