@@ -40,16 +40,17 @@ const env = {
 function stubLlm(drafts: string[]): MeteredLlm & { calls: string[] } {
   const queue = [...drafts];
   const calls: string[] = [];
-  return {
+  const stub = {
     totalTokens: 0,
     calls,
     async generate(call: MeteredCall) {
       calls.push(call.purpose);
-      this.totalTokens += 100;
+      stub.totalTokens += 100;
       const text = call.purpose === "judge" ? PERFECT_JUDGE : queue.shift() ?? goodDraft();
       return { text, usage: { promptTokens: 60, completionTokens: 40 }, model: "stub" };
     },
-  } as unknown as MeteredLlm & { calls: string[] };
+  };
+  return stub as unknown as MeteredLlm & { calls: string[] };
 }
 
 describe("generation pipeline", () => {
